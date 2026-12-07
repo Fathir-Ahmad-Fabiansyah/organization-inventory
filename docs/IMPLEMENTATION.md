@@ -1,5 +1,13 @@
 # Status implementasi
 
+## Perbaikan tombol Ajukan Pinjam pada prototipe statis — 7 Desember 2026
+
+`public/workspace.html` dan salinannya di `Pedoman/Desain/Design-Landing-Page-Organization-Inventory/workspace.html` menghapus wrapper global `openApplyForAsset` yang menimpa deklarasi fungsi bernama sama dan memanggil dirinya sendiri. Sebelum perbaikan, klik aksi katalog menghasilkan `Maximum call stack size exceeded`; sesudahnya, fungsi yang sudah ada memilih unit fisik dan membuka form peminjaman.
+
+Chrome headless lokal: **12/12 skenario lulus** (kedua salinan × tampilan Member/Staff/Admin prototipe × lebar 1440/390 px). Diperiksa: ketiga tombol unit memilih kode yang tepat, Batal menutup form, tombol topbar/banner membuka form, submit menampilkan kode/tanggal/status pending di Peminjaman Saya dan alasan di antrean approval, serta pembatalan menghapus baris pribadi. Tidak ada page error pada skenario tersebut; aset eksternal diblokir selama pemeriksaan.
+
+Ini perbaikan interaksi prototipe: data pengajuan masih berupa perubahan DOM dan hilang saat reload, belum tersimpan ke backend. Tampilan Admin pada prototipe masih berbeda dari FR-BRW-01; perbaikan ini tidak mengubah aturan/policy Laravel yang melarang pengajuan baru oleh Admin lokal. Deployment Vercel dan integrasi database tidak diuji pada pekerjaan ini.
+
 Acuan: PRD v0.4, SRS v1.2, ERD/kamus data v1.2. Implementasi dimulai dari origin/main commit a7e9c0e18d8cf57d6bf7f1a7070f0cbe5c763855 pada branch feat/organization-inventory.
 
 Dokumen membedakan kode yang tersedia, skenario yang benar-benar diperiksa, dan hal yang belum diverifikasi. Adanya halaman/endpoint bukan bukti seluruh acceptance criteria sudah lulus.
